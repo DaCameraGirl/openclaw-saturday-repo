@@ -6,29 +6,44 @@
 <title>OpenClaw's Saturday Repo — WHOOP • July 18, 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
-  :root { --bg:#0f1117; --card:#181b24; --text:#e8e8e8; --muted:#9aa0a6; --accent:#00d4aa; }
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  :root { --bg:#0f1117; --card:#181b24cc; --text:#e8e8e8; --muted:#9aa0a6; --accent:#00d4aa; }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);position:relative;overflow-x:hidden}
+  /* pulsing translucent aurora background */
+  body::before{
+    content:""; position:fixed; inset:-20%; z-index:-1;
+    background:
+      radial-gradient(600px 400px at 20% 20%, rgba(0,212,170,.12), transparent 60%),
+      radial-gradient(500px 500px at 80% 30%, rgba(176,102,255,.10), transparent 60%),
+      radial-gradient(550px 400px at 60% 80%, rgba(91,141,239,.10), transparent 60%);
+    filter: blur(30px);
+    animation: pulse 12s ease-in-out infinite alternate;
+  }
+  @keyframes pulse{
+    0% { opacity:.7; transform:scale(1) rotate(0deg);}
+    50% { opacity:1; transform:scale(1.08) rotate(2deg);}
+    100% { opacity:.75; transform:scale(1.04) rotate(-1deg);}
+  }
   header{padding:32px 24px;text-align:center}
   h1{margin:0;font-size:1.6rem} h1 span{color:var(--accent)}
   .sub{color:var(--muted);margin-top:6px}
   .wrap{max-width:900px;margin:0 auto;padding:0 24px 48px;display:grid;gap:24px;grid-template-columns:1fr 1fr}
   @media(max-width:720px){.wrap{grid-template-columns:1fr}}
-  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06)}
   .card h2{margin:0 0 12px;font-size:1.1rem}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .stat{background:#202332;border-radius:12px;padding:14px;text-align:center}
+  .stat{background:#202332aa;border-radius:12px;padding:14px;text-align:center}
   .stat b{display:block;font-size:1.4rem;color:var(--accent)}
   .stat span{color:var(--muted);font-size:.82rem}
   canvas{max-height:320px}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px}
-  .badge{display:inline-block;background:#202332;color:var(--accent);padding:4px 10px;border-radius:999px;font-size:.75rem;margin-top:8px}
+  .badge{display:inline-block;background:#202332cc;color:var(--accent);padding:4px 12px;border-radius:999px;font-size:.75rem;margin-top:8px;border:1px solid rgba(0,212,170,.25)}
 </style>
 </head>
 <body>
 <header>
   <h1>OpenClaw's <span>Saturday Repo</span> 🐆</h1>
   <div class="sub">WHOOP stats • Saturday, July 18, 2026 • Angela Hudson</div>
-  <div class="badge">Private repo</div>
+  <div class="badge">🌐 Public repo • Live on GitHub Pages</div>
 </header>
 
 <div class="wrap">
@@ -79,7 +94,7 @@ new Chart(document.getElementById('recoveryPie'), {
   data: {
     labels: ['Green (67-100)','Yellow (34-66)','Red (0-33)'],
     datasets: [{
-      data: [2, 3, 1],
+      data: [2, 2, 1],
       backgroundColor: ['#00d4aa','#f5c542','#ff6b6b']
     }]
   },
