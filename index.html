@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw's Saturday Repo — WHOOP • July 18, 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root { --bg:#0f1117; --card:#181b24; --text:#e8e8e8; --muted:#9aa0a6; --accent:#00d4aa; }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:32px 24px;text-align:center}
+  h1{margin:0;font-size:1.6rem} h1 span{color:var(--accent)}
+  .sub{color:var(--muted);margin-top:6px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 48px;display:grid;gap:24px;grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .card h2{margin:0 0 12px;font-size:1.1rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:#202332;border-radius:12px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:1.4rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.82rem}
+  canvas{max-height:320px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px}
+  .badge{display:inline-block;background:#202332;color:var(--accent);padding:4px 10px;border-radius:999px;font-size:.75rem;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenClaw's <span>Saturday Repo</span> 🐆</h1>
+  <div class="sub">WHOOP stats • Saturday, July 18, 2026 • Angela Hudson</div>
+  <div class="badge">Private repo</div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>😴 Sleep Stages — Jul 18</h2>
+    <canvas id="sleepPie"></canvas>
+    <p style="color:var(--muted);font-size:.82rem;margin-top:12px">
+      Total in bed: 4h 41m • Efficiency: 88.1% • Performance: 46%
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>💚 Recovery — Jul 18</h2>
+    <div class="stats">
+      <div class="stat"><b>51%</b><span>Recovery</span></div>
+      <div class="stat"><b>31.2</b><span>HRV ms</span></div>
+      <div class="stat"><b>68</b><span>RHR bpm</span></div>
+      <div class="stat"><b>92.3%</b><span>SpO₂</span></div>
+    </div>
+    <canvas id="recoveryPie" style="margin-top:16px"></canvas>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h2>📊 Recovery Week</h2>
+    <canvas id="weekBar"></canvas>
+  </div>
+</div>
+
+<footer>Built with OpenClaw / Cheetah • WHOOP API • Chart.js • July 18, 2026</footer>
+
+<script>
+// Sleep stages – Jul 18
+new Chart(document.getElementById('sleepPie'), {
+  type: 'pie',
+  data: {
+    labels: ['Light Sleep','Deep Sleep','REM','Awake'],
+    datasets: [{
+      data: [137.7, 76.1, 33.6, 33.5], // minutes
+      backgroundColor: ['#5b8def','#00d4aa','#b066ff','#ff6b6b']
+    }]
+  },
+  options: { plugins: { legend: { labels: { color: '#ccc' }}}}}
+);
+
+// Recovery zone distribution – past week
+new Chart(document.getElementById('recoveryPie'), {
+  type: 'pie',
+  data: {
+    labels: ['Green (67-100)','Yellow (34-66)','Red (0-33)'],
+    datasets: [{
+      data: [2, 3, 1],
+      backgroundColor: ['#00d4aa','#f5c542','#ff6b6b']
+    }]
+  },
+  options: { plugins: { legend: { labels: { color: '#ccc', boxWidth:12 }, position:'bottom' }}}}
+);
+
+// Week bar
+new Chart(document.getElementById('weekBar'), {
+  type: 'bar',
+  data: {
+    labels: ['Jul 12','Jul 14','Jul 15','Jul 16','Jul 18'],
+    datasets: [{
+      label: 'Recovery %',
+      data: [28, 70, 77, 46, 51],
+      backgroundColor: ['#ff6b6b','#00d4aa','#00d4aa','#f5c542','#f5c542']
+    }]
+  },
+  options: {
+    scales: {
+      y: { beginAtZero:true, max:100, ticks:{color:'#999'}, grid:{color:'#2a2d3a'}},
+      x: { ticks:{color:'#999'}, grid:{display:false}}
+    },
+    plugins: { legend: { display:false }}
+  }
+});
+</script>
+</body>
+</html>
